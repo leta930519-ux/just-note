@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#d2d8d1">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Just Note">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Just Note｜創作者靈感紀錄</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 字型與 Figma 相同：Itim（標題、按鈕、紀錄標題）與 Inter（內文）。
+       這兩個字型都沒有中文字，中文會自動使用 Noto Sans TC。 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Itim&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<!-- 圖示：先用手繪近似版。要換成 Figma 的原圖，請在 Figma 匯出 SVG 後取代對應的 symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bell" viewBox="0 0 28 28"><path d="M7 19h14l-1.8-2.2v-4.4a5.2 5.2 0 0 0-10.4 0v4.4L7 19ZM11.8 22.4h4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="6.5" r="2.8" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m0 0 7-7m-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-user" viewBox="0 0 32 32"><circle cx="16" cy="12" r="5.5" fill="currentColor"/><path d="M5 31c0-6.4 4.9-9.6 11-9.6s11 3.2 11 9.6v1H5v-1Z" fill="currentColor"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.6 10.6 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 18 18"><path d="M9 3v12M3 9h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 18 18"><path d="m3.5 9.5 3.7 3.7L14.5 5.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 3.5h14a1.5 1.5 0 0 1 1.5 1.5v10L14 21.5H5A1.5 1.5 0 0 1 3.5 20V5A1.5 1.5 0 0 1 5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 8h9M7.5 12h9M7.5 16h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8.5" cy="9" r="1.5" fill="currentColor"/><path d="m4 17 5-5 3 3 3-4 5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h13M6 2v3M12 2v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 106 106"><path d="M14 80V28a6 6 0 0 1 6-6h22l9 11h35a6 6 0 0 1 6 6v14M14 80a6 6 0 0 0 6 6h34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M62 92l3-13 26-26 10 10-26 26-13 3Z" fill="currentColor"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- 1. 啟動畫面 -->
+  <section class="view" id="v-splash" aria-label="Just Note">
+    <header class="bar">
+      <button class="bell" type="button" data-open-reminders aria-label="查看提醒"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-count" hidden></span></button>
+      <button class="avatar" type="button" data-open-theme aria-label="更換介面主題" title="更換介面主題"><svg aria-hidden="true"><use href="#i-user"/></svg></button>
+      <div class="theme-guide" data-theme-guide hidden><span>點擊人物圖示即可更換顏色</span><button type="button" data-dismiss-theme-guide aria-label="關閉引導提示">×</button></div>
+    </header>
+    <div class="splash">
+      <h1 class="brand">Just Note</h1>
+      <svg class="brand-icon" aria-hidden="true"><use href="#i-folder"/></svg>
+      <button class="quick-start" id="quickStartBtn" type="button"><svg aria-hidden="true"><use href="#i-note"/></svg>速記</button>
+      <button class="start" id="startBtn" type="button">start</button>
+    </div>
+  </section>
+
+  <!-- 2. 創作總覽 -->
+  <section class="view" id="v-list" hidden aria-label="創作總覽">
+    <header class="bar">
+      <div class="bar-start">
+        <button class="bell" type="button" data-open-reminders aria-label="查看提醒"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-count" hidden></span></button>
+        <a class="home-link" href="#/" aria-label="回到 Just Note 首頁" title="回到首頁"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
+      </div>
+      <button class="avatar" type="button" data-open-theme aria-label="更換介面主題" title="更換介面主題"><svg aria-hidden="true"><use href="#i-user"/></svg></button>
+      <div class="theme-guide" data-theme-guide hidden><span>點擊人物圖示即可更換顏色</span><button type="button" data-dismiss-theme-guide aria-label="關閉引導提示">×</button></div>
+    </header>
+    <div class="content">
+      <h2 class="page-title">創作總覽</h2>
+      <div class="filters">
+        <div class="filter">
+          <span class="filter-lbl">類型</span>
+          <div class="filter-row" id="typeFilter"></div>
+        </div>
+        <div class="filter" id="projLine">
+          <span class="filter-lbl">專案</span>
+          <div class="filter-row" id="projFilter"></div>
+        </div>
+      </div>
+      <label class="search" for="q">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="搜尋 標題、內容、標籤" autocomplete="off">
+      </label>
+      <div class="feed" id="feed"></div>
+      <div class="foot">
+        <span>資料存在這個瀏覽器</span>
+        <button class="textbtn" id="clearSample" type="button" hidden>移除範例紀錄</button>
+      </div>
+    </div>
+    <div class="dock">
+      <button class="cta" id="addBtn" type="button"><svg aria-hidden="true"><use href="#i-plus"/></svg>新增紀錄</button>
+    </div>
+  </section>
+
+  <!-- 4. 隨手記 -->
+  <section class="view" id="v-quick" hidden aria-label="隨手記">
+    <header class="bar">
+      <div class="bar-start">
+        <button class="bell" type="button" data-open-reminders aria-label="查看提醒"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-count" hidden></span></button>
+        <a class="home-link" href="#/" aria-label="回到 Just Note 首頁" title="回到首頁"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
+      </div>
+      <button class="avatar" type="button" data-open-theme aria-label="更換介面主題" title="更換介面主題"><svg aria-hidden="true"><use href="#i-user"/></svg></button>
+      <div class="theme-guide" data-theme-guide hidden><span>點擊人物圖示即可更換顏色</span><button type="button" data-dismiss-theme-guide aria-label="關閉引導提示">×</button></div>
+    </header>
+    <div class="content quick-content">
+      <h2 class="page-title">隨手記</h2>
+      <div class="form-card quick-card">
+        <div class="quick-writing">
+          <label class="sr-only" for="quickBody">速記內容</label>
+          <textarea id="quickBody" placeholder="今天做了什麼、想到什麼、卡在哪裡……"></textarea>
+        </div>
+        <div class="image-attachments">
+          <label class="image-upload" for="quickImages"><svg aria-hidden="true"><use href="#i-image"/></svg>新增圖片</label>
+          <input class="image-input" id="quickImages" type="file" accept="image/*" multiple>
+          <span class="image-hint">最多 3 張，圖片會自動縮小</span>
+          <div class="image-previews" id="quickImagePreviews"></div>
+        </div>
+        <div class="quick-selects">
+          <div class="quick-field">
+            <label class="f-lbl" for="quickProject">專案</label>
+            <div class="select-add">
+              <select id="quickProject" aria-label="選擇專案"></select>
+              <input id="quickProjectInput" class="quick-option-input" type="text" maxlength="40" autocomplete="off" placeholder="輸入專案名稱" hidden>
+              <button class="add-option" type="button" data-add-option="project" aria-label="新增專案選項"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+            <span class="quick-help">在這裡為下拉式快速選擇</span>
+          </div>
+          <div class="quick-field">
+            <label class="f-lbl" for="quickTag">標籤</label>
+            <div class="select-add">
+              <select id="quickTag" aria-label="選擇標籤"></select>
+              <input id="quickTagInput" class="quick-option-input" type="text" maxlength="40" autocomplete="off" placeholder="輸入標籤名稱" hidden>
+              <button class="add-option" type="button" data-add-option="tag" aria-label="新增標籤選項"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+            </div>
+            <span class="quick-help">在這裡為下拉式快速選擇</span>
+          </div>
+        </div>
+        <div class="f-date">
+          <label class="f-lbl" for="quickDate">日期</label>
+          <div class="date-row">
+            <input id="quickDate" type="date">
+            <button class="cal" id="quickCalBtn" type="button" aria-label="選擇日期"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button>
+            <button class="reminder-toggle" type="button" data-reminder-toggle="quick"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>設定提醒</span></button>
+          </div>
+          <div class="reminder-control">
+            <input class="reminder-time" id="quickReminder" type="datetime-local" aria-label="提醒日期與時間" hidden>
+            <button class="reminder-clear" type="button" data-reminder-clear="quick" hidden>清除</button>
+          </div>
+        </div>
+      </div>
+      <button class="cta save" id="quickSaveBtn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg>儲存速記</button>
+      <button class="quick-back" id="quickBackBtn" type="button"><svg aria-hidden="true"><use href="#i-back"/></svg>返回</button>
+      <p class="tagline">記下此刻的想法，之後再慢慢整理。</p>
+    </div>
+  </section>
+
+  <!-- 3. 創作日誌（新增與編輯共用） -->
+  <section class="view" id="v-edit" hidden aria-label="創作日誌">
+    <header class="bar">
+      <div class="bar-start">
+        <button class="bell" type="button" data-open-reminders aria-label="查看提醒"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="bell-count" hidden></span></button>
+        <a class="home-link" href="#/" aria-label="回到 Just Note 首頁" title="回到首頁"><svg aria-hidden="true"><use href="#i-home"/></svg></a>
+      </div>
+      <button class="avatar" type="button" data-open-theme aria-label="更換介面主題" title="更換介面主題"><svg aria-hidden="true"><use href="#i-user"/></svg></button>
+      <div class="theme-guide" data-theme-guide hidden><span>點擊人物圖示即可更換顏色</span><button type="button" data-dismiss-theme-guide aria-label="關閉引導提示">×</button></div>
+    </header>
+    <div class="content">
+      <div class="title-row">
+        <h2 class="page-title shadowed" id="editTitle">創作日誌</h2>
+      </div>
+      <div class="types" id="composerTypes" role="group" aria-label="紀錄類型"></div>
+
+      <div class="form-card">
+        <label class="f-row" for="title">
+          <span class="f-lbl muted">標題</span>
+          <input id="title" type="text" placeholder="（可留空）" maxlength="120" autocomplete="off">
+        </label>
+        <div class="f-area">
+          <label class="sr-only" for="body">內容</label>
+          <textarea id="body" placeholder="今天做了什麼、想到什麼、卡在哪裡……"></textarea>
+        </div>
+        <div class="image-attachments">
+          <label class="image-upload" for="entryImages"><svg aria-hidden="true"><use href="#i-image"/></svg>新增圖片</label>
+          <input class="image-input" id="entryImages" type="file" accept="image/*" multiple>
+          <span class="image-hint">最多 3 張，圖片會自動縮小</span>
+          <div class="image-previews" id="entryImagePreviews"></div>
+        </div>
+        <div class="f-three">
+          <label class="f-cell" for="project">
+            <span class="f-lbl">專案</span>
+            <input id="project" list="projectList" type="text" placeholder="例：第二張專輯" maxlength="40" autocomplete="off">
+            <datalist id="projectList"></datalist>
+          </label>
+          <label class="f-cell" for="tags">
+            <span class="f-lbl">標籤</span>
+            <input id="tags" type="text" placeholder="用空白分隔" maxlength="80" autocomplete="off">
+          </label>
+          <label class="f-cell" for="minutes">
+            <span class="f-lbl">時間（分）</span>
+            <input id="minutes" type="number" min="0" max="1440" step="5" inputmode="numeric" placeholder="0">
+          </label>
+        </div>
+        <div class="f-date">
+          <label class="f-lbl" for="date">日期</label>
+          <div class="date-row">
+            <input id="date" type="date">
+            <button class="cal" id="calBtn" type="button" aria-label="選擇日期"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button>
+            <button class="reminder-toggle" type="button" data-reminder-toggle="entry"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>設定提醒</span></button>
+          </div>
+          <div class="reminder-control">
+            <input class="reminder-time" id="entryReminder" type="datetime-local" aria-label="提醒日期與時間" hidden>
+            <button class="reminder-clear" type="button" data-reminder-clear="entry" hidden>清除</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="cta save" id="saveBtn" type="button"><svg aria-hidden="true"><use href="#i-check"/></svg><span id="saveLabel">儲存紀錄</span></button>
+      <button class="quick-back" id="cancelBtn" type="button">取消</button>
+      <p class="tagline">每一個小紀錄，都是創作路上的足跡。</p>
+    </div>
+  </section>
+
+  <div class="reminder-overlay" id="reminderOverlay" hidden>
+    <section class="reminder-panel" role="dialog" aria-modal="true" aria-labelledby="reminderHeading">
+      <div class="reminder-panel-head">
+        <h2 id="reminderHeading">提醒事項</h2>
+        <button class="reminder-close" type="button" id="closeReminders" aria-label="關閉提醒">×</button>
+      </div>
+      <div class="reminder-list" id="reminderList"></div>
+    </section>
+  </div>
+
+  <div class="theme-overlay" id="themeOverlay" hidden>
+    <section class="theme-panel" role="dialog" aria-modal="true" aria-labelledby="themeHeading">
+      <div class="theme-panel-head">
+        <h2 id="themeHeading">更換背景顏色</h2>
+        <button class="theme-close" type="button" id="closeTheme" aria-label="關閉主題設定">×</button>
+      </div>
+      <p class="theme-hint">選擇喜歡的介面主題，文字會自動調整對比。</p>
+      <div class="theme-options" id="themeOptions" role="group" aria-label="背景顏色選項"></div>
+    </section>
+  </div>
+
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+<script src="./app.js"></script>
+</body>
+</html>
