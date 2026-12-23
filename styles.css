@@ -204,6 +204,9 @@ svg { display: block; }
 .home-link { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: var(--accent); }
 .home-link svg { width: 21px; height: 21px; }
 .home-link:hover { background: rgba(255, 255, 255, 0.38); }
+.bar-actions { display: flex; align-items: center; gap: 8px; }
+.cloud-btn { min-height: 36px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--soft-button-bg); color: var(--soft-button-text); font-size: 12px; white-space: nowrap; }
+.cloud-btn:hover { filter: brightness(0.97); }
 .avatar { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 16px; background: var(--avatar-bg); color: var(--accent); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
 .avatar svg { width: 24px; height: 30px; margin-bottom: -6px; }
 .theme-guide { position: absolute; top: calc(100% + 6px); right: 16px; z-index: 12; display: flex; align-items: center; gap: 8px; max-width: min(250px, calc(100% - 32px)); padding: 9px 10px 9px 12px; border: 1px solid #dfe5e0; border-radius: 12px; background: #fff; color: #26332e; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16); font-size: 11px; line-height: 1.4; }

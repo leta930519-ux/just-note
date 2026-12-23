@@ -29,7 +29,9 @@
 
   function $(id) { return document.getElementById(id); }
   function setStatus(t) { var s = $("sync"); if (s) s.textContent = t; }
-  function setBtn(t) { var b = $("cloudBtn"); if (b) b.textContent = t; }
+  function setBtn(t) {
+    document.querySelectorAll("[data-cloud-btn]").forEach(function (b) { b.textContent = t; });
+  }
   function valid() { return !!token && Date.now() < expires; }
   function enabled() { try { return ls.getItem(K_ON) === "1"; } catch (e) { return false; } }
 
@@ -271,12 +273,11 @@
 
   /* ---------- 啟動 ---------- */
   loadToken();
-  var btn = $("cloudBtn");
-  if (btn) {
+  document.querySelectorAll("[data-cloud-btn]").forEach(function (btn) {
     btn.addEventListener("click", function () { if (valid()) disconnect(); else connect(); });
-    if (enabled() && valid()) setBtn("停止 Google 備份");
-    else setBtn(enabled() ? "重新連線 Google" : "用 Google 備份");
-  }
+  });
+  if (enabled() && valid()) setBtn("停止 Google 備份");
+  else setBtn(enabled() ? "重新連線 Google" : "用 Google 備份");
   if (enabled() && valid()) sync();
   else if (enabled()) setStatus("尚未連線 Google 雲端，請按「重新連線 Google」");
 
