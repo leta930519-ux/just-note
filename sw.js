@@ -1,11 +1,12 @@
 "use strict";
 
 var CACHE_PREFIX = "just-note-pwa-";
-var CACHE_NAME = CACHE_PREFIX + "v4";
+var CACHE_NAME = CACHE_PREFIX + "v5";
 var APP_SHELL = [
   "./",
   "./index.html",
   "./styles.css",
+  "./cloud-backup.js",
   "./app.js",
   "./manifest.json",
   "./icons/icon-192.png",
