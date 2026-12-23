@@ -197,16 +197,18 @@ svg { display: block; }
   padding: env(safe-area-inset-top, 0px) max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px));
   display: flex; align-items: center; justify-content: space-between;
 }
-.bar-start { display: flex; align-items: center; gap: 14px; }
+.bar-start { display: flex; align-items: center; gap: 10px; }
 .bell { position: relative; width: 32px; height: 32px; padding: 2px; border: 0; background: transparent; color: var(--accent); margin-top: 3px; }
 .bell svg { width: 28px; height: 28px; }
 .bell-count { position: absolute; top: -3px; right: -5px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px; background: var(--link-danger); color: #fff; font-size: 10px; line-height: 16px; text-align: center; }
 .home-link { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 12px; color: var(--accent); }
 .home-link svg { width: 21px; height: 21px; }
 .home-link:hover { background: rgba(255, 255, 255, 0.38); }
-.bar-actions { display: flex; align-items: center; gap: 8px; }
-.cloud-btn { min-height: 36px; padding: 0 10px; border: 0; border-radius: 12px; background: var(--soft-button-bg); color: var(--soft-button-text); font-size: 12px; white-space: nowrap; }
-.cloud-btn:hover { filter: brightness(0.97); }
+.bar-actions { display: flex; flex: none; flex-flow: row nowrap; align-items: center; gap: 8px; }
+.cloud-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 0 12px; border: 1px solid var(--chip-line); border-radius: 999px; background: var(--card); color: var(--soft-button-text); box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cloud-btn svg { width: 16px; height: 16px; flex: none; }
+.cloud-btn:hover { filter: brightness(0.97); box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12); }
+.cloud-btn:active { transform: translateY(1px); }
 .avatar { width: 40px; height: 40px; padding: 0; border: 0; border-radius: 16px; background: var(--avatar-bg); color: var(--accent); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
 .avatar svg { width: 24px; height: 30px; margin-bottom: -6px; }
 .theme-guide { position: absolute; top: calc(100% + 6px); right: 16px; z-index: 12; display: flex; align-items: center; gap: 8px; max-width: min(250px, calc(100% - 32px)); padding: 9px 10px 9px 12px; border: 1px solid #dfe5e0; border-radius: 12px; background: #fff; color: #26332e; box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16); font-size: 11px; line-height: 1.4; }

@@ -30,7 +30,10 @@
   function $(id) { return document.getElementById(id); }
   function setStatus(t) { var s = $("sync"); if (s) s.textContent = t; }
   function setBtn(t) {
-    document.querySelectorAll("[data-cloud-btn]").forEach(function (b) { b.textContent = t; });
+    document.querySelectorAll("[data-cloud-btn]").forEach(function (b) {
+      var label = b.querySelector("[data-cloud-label]");
+      if (label) label.textContent = t;
+    });
   }
   function valid() { return !!token && Date.now() < expires; }
   function enabled() { try { return ls.getItem(K_ON) === "1"; } catch (e) { return false; } }
